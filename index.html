@@ -4,8 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08090d">
-<title>AllrounderLive – Live Cricket &amp; Football Scores &amp; Fixtures</title>
-<link rel="preload" href="https://allrounderlive.live/font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://allrounder3-0.pages.dev" crossorigin>
+<link rel="preconnect" href="https://images.fancode.com">
+<link rel="preconnect" href="https://imgh.in">
+<script>
+  /* ===== HERO CAROUSEL DATA =====
+     The featured-match carousel is built only from this JSON link (no backup copy).
+     The request starts here, as early as possible. */
+  const HERO_JSON_URL = "https://allrounder3-0.pages.dev/api/home.json";
+  const heroDataPromise = fetch(HERO_JSON_URL, { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .catch(function (e) { console.warn("Hero JSON not loaded:", e); return null; });
+</script>
+<title>CricHype – Live Cricket &amp; Football Scores, Fixtures, Results</title>
+<link rel="preload" href="https://crichype.in/font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/football.css">
 <script defer src="js/football.js"></script>
 <link rel="stylesheet" href="css/cricket.css">
@@ -29,39 +41,43 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-<!-- Static tags = AllrounderLive (allrounderlive.live). The script below switches them for matchdekho.in only. -->
-<meta name="description" content="AllrounderLive covers live cricket and football: scores, today's match schedule, fixtures and results from international series and leagues, all in one place.">
-<link rel="canonical" href="https://allrounderlive.live/">
+<!-- ====== SEO: CRICHYPE (https://crichype.in/) ====== -->
+<meta name="description" content="Live cricket and football on CricHype: scores, today's match schedule, fixtures and results from international series and leagues, with where to watch.">
+<meta name="keywords" content="CricHype, crichype.in, live cricket score, live football score, cricket match today, football match today, live cricket streaming, live football streaming, watch cricket live free, cricket fixtures, football fixtures, match schedule, match results, Big Bash League, ILT20, India vs Sri Lanka, South Africa vs England">
+<link rel="canonical" href="https://crichype.in/">
+<link rel="sitemap" type="application/xml" href="https://crichype.in/sitemap.xml">
 
-<meta property="og:title" content="AllrounderLive – Live Cricket &amp; Football Scores">
+<meta property="og:title" content="CricHype – Live Cricket &amp; Football Scores">
 <meta property="og:description" content="Live cricket and football scores, today's match schedule, fixtures and results.">
-<meta property="og:url" content="https://allrounderlive.live/">
+<meta property="og:url" content="https://crichype.in/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="AllrounderLive">
-<meta property="og:image" content="https://allrounderlive.live/images/og-image.jpg">
+<meta property="og:site_name" content="CricHype">
+<meta property="og:image" content="https://crichype.in/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AllrounderLive – live cricket and football scores">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="CricHype – live cricket and football scores">
 <meta property="og:locale" content="en_IN">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AllrounderLive – Live Cricket &amp; Football Scores">
+<meta name="twitter:title" content="CricHype – Live Cricket &amp; Football Scores">
 <meta name="twitter:description" content="Live cricket and football scores, today's match schedule, fixtures and results.">
-<meta name="twitter:image" content="https://allrounderlive.live/images/og-image.jpg">
-<meta name="twitter:image:alt" content="AllrounderLive – live cricket and football scores">
-<meta name="twitter:site" content="@allrounderlive">
-<meta name="twitter:creator" content="@allrounderlive">
+<meta name="twitter:image" content="https://crichype.in/images/og-image.jpg">
+<meta name="twitter:image:alt" content="CricHype – live cricket and football scores">
+<meta name="twitter:site" content="@crichype">
+<meta name="twitter:creator" content="@crichype">
 
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="bingbot" content="index, follow">
-<link rel="alternate" hreflang="en" href="https://allrounderlive.live/">
-<link rel="alternate" hreflang="en-IN" href="https://allrounderlive.live/">
-<link rel="alternate" hreflang="x-default" href="https://allrounderlive.live/">
+<link rel="alternate" hreflang="en" href="https://crichype.in/">
+<link rel="alternate" hreflang="en-IN" href="https://crichype.in/">
+<link rel="alternate" hreflang="x-default" href="https://crichype.in/">
 <meta http-equiv="content-language" content="en-IN">
 <meta name="language" content="English">
 <meta name="geo.region" content="IN">
 <meta name="rating" content="general">
+<meta name="apple-mobile-web-app-title" content="CricHype">
 
 <script type="application/ld+json" id="ld-json">
 {
@@ -69,113 +85,71 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://allrounderlive.live/#website",
-      "url": "https://allrounderlive.live/",
-      "name": "AllrounderLive",
-      "alternateName": ["Allrounder Live"],
+      "@id": "https://crichype.in/#website",
+      "url": "https://crichype.in/",
+      "name": "CricHype",
+      "alternateName": [
+        "Cric Hype",
+        "crichype.in"
+      ],
+      "description": "Live cricket and football on CricHype: scores, today's match schedule, fixtures and results from international series and leagues, with where to watch.",
       "inLanguage": "en-IN",
-      "publisher": { "@id": "https://allrounderlive.live/#organization" }
+      "publisher": {
+        "@id": "https://crichype.in/#organization"
+      }
     },
     {
       "@type": "Organization",
-      "@id": "https://allrounderlive.live/#organization",
-      "name": "AllrounderLive",
-      "url": "https://allrounderlive.live/",
-      "logo": { "@type": "ImageObject", "url": "https://allrounderlive.live/images/logo.png" },
+      "@id": "https://crichype.in/#organization",
+      "name": "CricHype",
+      "url": "https://crichype.in/",
+      "description": "CricHype is a sports guide for live cricket and football: scores, schedules, fixtures and results.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://crichype.in/images/logo.png"
+      },
       "sameAs": [
-        "https://twitter.com/allrounderlive",
-        "https://facebook.com/allrounderlive",
-        "https://instagram.com/allrounderlive",
-        "https://youtube.com/allrounderlive"
+        "https://twitter.com/crichype",
+        "https://facebook.com/crichype",
+        "https://instagram.com/crichype",
+        "https://youtube.com/crichype"
       ]
     },
     {
       "@type": "WebPage",
-      "@id": "https://allrounderlive.live/#webpage",
-      "url": "https://allrounderlive.live/",
-      "name": "AllrounderLive – Live Cricket & Football Scores & Fixtures",
+      "@id": "https://crichype.in/#webpage",
+      "url": "https://crichype.in/",
+      "name": "CricHype – Live Cricket & Football Scores, Fixtures, Results",
+      "description": "Live cricket and football on CricHype: scores, today's match schedule, fixtures and results from international series and leagues, with where to watch.",
       "inLanguage": "en-IN",
-      "isPartOf": { "@id": "https://allrounderlive.live/#website" },
-      "about": { "@id": "https://allrounderlive.live/#organization" }
+      "isAccessibleForFree": true,
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://crichype.in/images/og-image.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "isPartOf": {
+        "@id": "https://crichype.in/#website"
+      },
+      "about": {
+        "@id": "https://crichype.in/#organization"
+      }
     }
   ]
 }
 </script>
 
-<!-- ====== SEO: ALROUNDERLIVE (https://alrounderlive.in/) ====== -->
-<title>AlrounderLive | Live Cricket, Football &amp; Sports Streaming</title>
-<meta name="description" content="Watch live cricket and football on AlrounderLive. Follow live matches, fixtures, schedules and results from Big Bash, ILT20, international tours and more." />
-<meta name="keywords" content="AlrounderLive, alrounderlive.in, live cricket, live football, live cricket streaming, live football streaming, cricket fixtures, football fixtures, match schedule, match results, Big Bash League, ILT20, India vs Sri Lanka, South Africa vs England" />
-<link rel="canonical" href="https://alrounderlive.in/" />
-<meta property="og:site_name" content="AlrounderLive" />
-<meta property="og:title" content="AlrounderLive | Live Cricket, Football &amp; Sports Streaming" />
-<meta property="og:description" content="Live cricket and football matches, fixtures, schedules and results in one place." />
-<meta property="og:url" content="https://alrounderlive.in/" />
-<meta property="og:image" content="https://alrounderlive.in/images/og-image.jpg" />
-<meta property="og:image:alt" content="AlrounderLive – live cricket and football" />
-<meta name="twitter:title" content="AlrounderLive | Live Cricket, Football &amp; Sports Streaming" />
-<meta name="twitter:description" content="Live cricket and football matches, fixtures, schedules and results in one place." />
-<meta name="twitter:image" content="https://alrounderlive.in/images/og-image.jpg" />
-<meta name="twitter:image:alt" content="AlrounderLive – live cricket and football" />
-<link rel="alternate" hreflang="en-IN" href="https://alrounderlive.in/" />
-<link rel="alternate" hreflang="x-default" href="https://alrounderlive.in/" />
-<meta name="author" content="AlrounderLive" />
-<meta name="application-name" content="AlrounderLive" />
-<meta name="apple-mobile-web-app-title" content="AlrounderLive" />
-
 <script>
-  /* Domain switch: static HTML above is the AllrounderLive version; this only rewrites it for matchdekho.in.
-     The const names are kept in case your other scripts use them. */
+  /* Site constants. Names are kept in case your other scripts use them. */
   const currentDomain = window.location.hostname.toLowerCase();
-  const isMatchDekho = currentDomain === 'matchdekho.in' ||
-                       currentDomain === 'www.matchdekho.in' ||
-                       currentDomain.includes('matchdekho');
-  const isAllrounderLive = !isMatchDekho;
-  const siteName = isMatchDekho ? 'Match Dekho' : 'AllrounderLive';
+  const isMatchDekho = false;
+  const isAllrounderLive = true;
+  const siteName = 'CricHype';
   const siteTitle = siteName;
-  const siteUrl = isMatchDekho ? 'https://matchdekho.in/' : 'https://allrounderlive.live/';
-  const siteDescription = isMatchDekho
-    ? 'Match Dekho brings you live sports updates, football and cricket fixtures, match highlights, schedules, and real-time scores.'
-    : "AllrounderLive covers live cricket and football: scores, today's match schedule, fixtures and results from international series and leagues, all in one place.";
-  const twitterHandle = isMatchDekho ? '@matchdekho' : '@allrounderlive';
-
-  function applyDomainSEO() {
-    if (!isMatchDekho) return;
-    const title = 'Match Dekho | Live Sports Updates, Football, Cricket & Match Highlights';
-    const socialTitle = 'Match Dekho | Live Sports Updates & Match Highlights';
-    const alt = 'Match Dekho - live sports updates, football and cricket';
-    const meta = (s, v) => { const e = document.querySelector(s); if (e) e.setAttribute('content', v); };
-    const link = (s, v) => { const e = document.querySelector(s); if (e) e.setAttribute('href', v); };
-    document.title = title;
-    meta('meta[name="description"]', siteDescription);
-    link('link[rel="canonical"]', siteUrl);
-    meta('meta[property="og:title"]', socialTitle);
-    meta('meta[property="og:description"]', siteDescription);
-    meta('meta[property="og:url"]', siteUrl);
-    meta('meta[property="og:site_name"]', siteTitle);
-    meta('meta[property="og:image"]', siteUrl + 'images/og-image.jpg');
-    meta('meta[property="og:image:alt"]', alt);
-    meta('meta[name="twitter:title"]', socialTitle);
-    meta('meta[name="twitter:description"]', siteDescription);
-    meta('meta[name="twitter:image"]', siteUrl + 'images/og-image.jpg');
-    meta('meta[name="twitter:image:alt"]', alt);
-    meta('meta[name="twitter:site"]', twitterHandle);
-    meta('meta[name="twitter:creator"]', twitterHandle);
-    meta('meta[name="author"]', siteTitle);
-    meta('meta[name="application-name"]', siteTitle);
-    ['en', 'en-IN', 'x-default'].forEach((h) => link('link[rel="alternate"][hreflang="' + h + '"]', siteUrl));
-    const ld = document.getElementById('ld-json');
-    if (ld) ld.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': [
-        { '@type': 'WebSite', '@id': siteUrl + '#website', 'url': siteUrl, 'name': siteName, 'alternateName': ['MatchDekho'], 'inLanguage': 'en-IN', 'publisher': { '@id': siteUrl + '#organization' } },
-        { '@type': 'Organization', '@id': siteUrl + '#organization', 'name': siteName, 'url': siteUrl, 'logo': { '@type': 'ImageObject', 'url': siteUrl + 'images/logo.png' },
-          'sameAs': ['https://twitter.com/matchdekho', 'https://facebook.com/matchdekho', 'https://instagram.com/matchdekho', 'https://youtube.com/matchdekho'] },
-        { '@type': 'WebPage', '@id': siteUrl + '#webpage', 'url': siteUrl, 'name': title, 'inLanguage': 'en-IN', 'isPartOf': { '@id': siteUrl + '#website' }, 'about': { '@id': siteUrl + '#organization' } }
-      ]
-    });
-  }
-  applyDomainSEO();
+  const siteUrl = 'https://crichype.in/';
+  const siteDescription = "Live cricket and football on CricHype: scores, today's match schedule, fixtures and results from international series and leagues, with where to watch.";
+  const twitterHandle = '@crichype';
 </script>
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -184,8 +158,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="author" content="AllrounderLive">
-<meta name="application-name" content="AllrounderLive">
+<meta name="author" content="CricHype">
+<meta name="application-name" content="CricHype">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0PZNSQFRV7"></script>
@@ -202,7 +176,7 @@
 </style>
 
 <style>
-@font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(https://allrounderlive.live/font.woff2) format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(https://crichype.in/font.woff2) format("woff2"); }
 :root { --font: "Outfit", "Poppins", "Segoe UI", system-ui, sans-serif; --ease: cubic-bezier(0.4, 0, 0.15, 1); --out: cubic-bezier(0.22, 1, 0.36, 1); --autoplay: 7000ms; --sw: 88%; --sl: 6%; --gap: 8px; --dur: 0.9s; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -534,127 +508,14 @@ html.lock { overflow: hidden; }
 <div class="ambient" aria-hidden="true"><div class="ambient-layer"></div><div class="ambient-layer"></div></div>
 <header>
   <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
-  <a href="/" class="brand" aria-label="AllrounderLive"><img src="https://imgh.in/host/bfpz0q" alt="AllrounderLive"></a>
+  <a href="/" class="brand" aria-label="CricHype"><img src="https://imgh.in/host/f2d7gl" alt="CricHype"></a>
   <nav class="desktop-nav"><a href="/">Home</a><a href="#">Schedule</a><a href="#">Cricket</a><a href="#">Football</a><a href="#">Formula 1</a><a href="#">All Sports <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></a></nav>
   <button class="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 3 3 4 0 0 4 3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V5h4z"/><path d="m8 16 8-8"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="16" r="1"/></svg> Watch Free</button>
   <button class="profile" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.2"/><path d="M5.8 18.5c1.6-2.6 3.6-3.8 6.2-3.8s4.6 1.2 6.2 3.8"/></svg></button>
 </header>
 <main>
-<div class="seo-only" id="seoIntro"><h1 id="seoH1">AllrounderLive – Live Cricket &amp; Football Scores</h1><p id="seoP">AllrounderLive is a sports guide for live cricket and football: today's matches, scores, fixtures and results.</p></div>
-<section class="hero" aria-label="Featured matches"><div class="viewport" tabindex="0" aria-roledescription="carousel">
-
- 
-  <article class="slide on" data-t="live" aria-label="Capital versus Abu Dhabi, ILT20" style="--o: 0" aria-hidden="false">
-  <picture>
-    <source media="(min-width:768px)" srcset="https://images.fancode.com/skillup-uploads/cms-media/Final_webtvbg.jpg">
-  
- <img class="poster" src="https://images.fancode.com/skillup-uploads/cms-media/Final_app.jpg" alt="Capital vs Abu Dhabi, ILT20 2026" draggable="false" decoding="async">
-  </picture>
-  <div class="shade"></div>
-  <div class="info">
-    <span class="tag"><i></i>LIVE</span>
-    <p class="series">ILT20, 2026</p>
-    <h2 class="teams">Knight<span class="versus">∨</span>Gulf</h2>
-    <p class="status">Its ILT Time • Watch Free</p>
-    <a class="watch" href="live/ilt"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span> WATCH NOW </a>
-  </div>
-  </article>
-
-  
-  
-  
-  <article class="slide on" data-t="live" aria-label="Hobart Hurricanes versus Brisbane Heat" style="--o: 0" aria-hidden="false">
-  <picture>
-    <source media="(min-width:768px)" srcset="https://images.fancode.com/skillup-uploads/cms-media/4251273_53175_SCO_HUR_FC-WebTVBG_1797426126691.jpg">
-    
-
-<img class="poster" src="https://images.fancode.com/skillup-uploads/cms-media/4251273_53175_SCO_HUR_fc-app_1797426126766.jpg" alt="Hobart Hurricanes vs Brisbane Heat, Big Bash League 2026" draggable="false" decoding="async" fetchpriority="high">
-  </picture>
-  <div class="shade"></div>
-  <div class="info">
-    <span class="tag"><i></i>LIVE</span>
-    <p class="series">Big Bash League, 2026</p>
-    <h2 class="teams">Hurricanes<span class="versus">∨</span>Scorchers</h2>
-    <p class="status">Australian Summer • Watch Free </p>
-    <a class="watch" href="live/bbl"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span> WATCH NOW </a>
-  </div>
-  </article>
-
-  
-  <article class="slide on" data-t="live" aria-label="India versus Sri Lanka" style="--o: 0" aria-hidden="false">
-  <picture>
-    <source media="(min-width:768px)" srcset="https://www.fancode.com/skillup-uploads/cms-media/India-vs-Sri-Lanka--ODIs-webtvbg-.jpg">
-    <img class="poster" src="https://images.fancode.com/skillup-uploads/cms-media/India-vs-Sri-Lanka--ODIs-Sporty-.jpg" alt="India vs Sri Lanka ODI series 2026" draggable="false" decoding="async">
-  </picture>
-  <div class="shade"></div>
-  <div class="info">
-    <span class="tag"><i></i>LIVE</span>
-    <p class="series">Sri Lanka Tour Of India, 2026</p>
-    <h2 class="teams">India<span class="versus">∨</span>Sri Lanka</h2>
-    <p class="status">RO-KO Is Back • Watch Free </p>
-    <a class="watch" href="live/ind-vs-srl"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span> WATCH NOW </a>
-  </div>
-</article>
-  
-
-
-
-  
-  
-
-
-  
-
-
-<article class="slide on" data-t="live" aria-label="South Africa versus England" style="--o: 0" aria-hidden="false">
-  <picture>
-    <source media="(min-width:768px)" srcset="https://images.fancode.com/skillup-uploads/cms-media/South-Africa-vs-England-Test-Series-TV-BG.png">
-    <img class="poster" src="https://images.fancode.com/skillup-uploads/cms-media/South-Africa-vs-England-Test-Series-Sporty.png" alt="South Africa vs England Test series 2026" draggable="false" decoding="async">
-  </picture>
-  <div class="shade"></div>
-  <div class="info">
-    <span class="tag"><i></i>LIVE</span>
-    <p class="series">England Tour Of South Africa, 2026</p>
-    <h2 class="teams">South Africa<span class="versus">∨</span>England</h2>
-    <p class="status">African Safari Start• Watch Free </p>
-    <a class="watch" href="live/sa-vs-eng"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span> WATCH NOW </a>
-  </div>
-</article>
-
-
-
-
-<article class="slide on" data-t="live" aria-label="Australia versus New Zealand" style="--o: 0" aria-hidden="false">
-  <picture>
-    <source media="(min-width:768px)" srcset="https://image.discovery.indazn.com/jp/v3/jp/none/47n7cj0tfk36lwqw35sogmud5_image-hero_pRow_1796086992000_16x9/fill/none/top/none/100/1920/1080/webp/image?bra">
-    <img class="poster" src="https://imgh.in/host/nfj8gf" alt="Australia vs New Zealand Test series 2026" draggable="false" decoding="async">
-  </picture>
-  <div class="shade"></div>
-  <div class="info">
-    <span class="tag"><i></i>LIVE</span>
-    <p class="series">New Zealand Tour Of Australia, 2026</p>
-    <h2 class="teams">Australia<span class="versus">∨</span>New Zealand</h2>
-    <p class="status">Its Test Time • Watch Free </p>
-    <a class="watch" href="live/aus-vs-nz"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span> WATCH NOW </a>
-  </div>
-</article>
-
-<article class="slide on" data-t="live" aria-label="India versus South Africa" style="--o: 0" aria-hidden="false">
-  <picture>
-    <source media="(min-width:768px)" srcset="https://img10.hotstar.com/image/upload/f_auto,q_90/sources/r1/cms/prod/5950/1796745955950-i">
-    <img class="poster" src="https://imgh.in/host/lw0f38" alt="India vs South Africa final, 2026" draggable="false" decoding="async">
-  </picture>
-  <div class="shade"></div>
-  <div class="info">
-    <span class="tag"><i></i>LIVE</span>
-    <p class="series">India Tour Of South Africa, 2026</p>
-    <h2 class="teams">India<span class="versus">∨</span>South Africa</h2>
-    <p class="status">Its Final• Watch Free </p>
-    <a class="watch" href="live/ind-vs-sa"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L20 12L8 19Z"/></svg></span> WATCH NOW </a>
-  </div>
-</article>
-
-</div>
+<div class="seo-only" id="seoIntro"><h1 id="seoH1">CricHype – Live Cricket &amp; Football Scores</h1><p id="seoP">CricHype is a sports guide for live cricket and football: today's matches, scores, fixtures and results. Find live and upcoming matches from international series and leagues, with where to watch on Prime Video, Willow, SonyLIV and FanCode.</p></div>
+<section class="hero" aria-label="Featured matches"><div class="viewport" tabindex="0" aria-roledescription="carousel"><!-- slides are built from JSON (HERO_JSON_URL in <head>) --></div>
 <button class="arrow prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg></button>
 <button class="arrow next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4 8 8-8 8"/></svg></button>
 <div class="dots" aria-label="Choose slide"></div></section>
@@ -722,21 +583,21 @@ html.lock { overflow: hidden; }
   </div>
 </section>
 
-<footer class="md-footer" id="matchdekhoFooter" aria-label="AllrounderLive footer">
+<footer class="md-footer" id="matchdekhoFooter" aria-label="CricHype footer">
   <div class="mf-accent" aria-hidden="true"></div>
   <div class="mf-container">
     <div class="mf-top">
-      <span class="mf-eyebrow"><i aria-hidden="true"></i> ALLROUNDERLIVE SPORTS </span>
+      <span class="mf-eyebrow"><i aria-hidden="true"></i> CRICHYPE SPORTS </span>
       <button type="button" class="mf-top-btn" id="matchdekhoBackTop" aria-label="Back to top"> Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg></button>
     </div>
     <div class="mf-main">
       <div class="mf-brand">
-        <a href="/" class="mf-logo" aria-label="AllrounderLive Home"><img src="https://imgh.in/host/bfpz0q" alt="AllrounderLive" loading="lazy" decoding="async"></a>
+        <a href="/" class="mf-logo" aria-label="CricHype Home"><img src="https://imgh.in/host/f2d7gl" alt="CricHype" loading="lazy" decoding="async"></a>
         <h2>Every match.<br><span>One destination.</span></h2>
         <p class="mf-description">Your destination for cricket, football and sports action. Explore live events, upcoming fixtures and exciting matches, all in one place.</p>
         <div class="mf-sports-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 8 7 4-7 4z"/></svg> CRICKET · FOOTBALL · MORE </div>
       </div>
-      <nav class="mf-column" aria-label="Explore AllrounderLive"><h3>Explore</h3><a href="/"> Home </a><a href="#football"> Football </a><a href="#cricket"> Cricket </a><a href="#willow"> Willow </a></nav>
+      <nav class="mf-column" aria-label="Explore CricHype"><h3>Explore</h3><a href="/"> Home </a><a href="#football"> Football </a><a href="#cricket"> Cricket </a><a href="#willow"> Willow </a></nav>
       <nav class="mf-column" aria-label="More sports"><h3>More Sports</h3><a href="#fancodeSection"> FanCode </a><a href="#worldSportsSection"> World Sports </a><a href="#"> Featured Matches </a></nav>
     </div>
     <div class="mf-feature">
@@ -744,7 +605,7 @@ html.lock { overflow: hidden; }
       <a href="#" class="mf-feature-link"> Explore Matches <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
     </div>
     <div class="mf-bottom">
-      <p class="mf-copyright"> © <span id="matchdekhoYear">2026</span> AllrounderLive. All rights reserved. </p>
+      <p class="mf-copyright"> © <span id="matchdekhoYear">2026</span> CricHype. All rights reserved. </p>
       <p class="mf-credit"> Made for the love of <strong>sports.</strong></p>
     </div>
   </div>
@@ -753,7 +614,7 @@ html.lock { overflow: hidden; }
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Main menu" inert>
-  <div class="dr-head"><a class="dr-logo" href="/" aria-label="AllrounderLive"><img src="https://imgh.in/host/bfpz0q" alt="AllrounderLive"></a><button class="dclose" aria-label="Close menu"><b></b><b></b></button></div>
+  <div class="dr-head"><a class="dr-logo" href="/" aria-label="CricHype"><img src="https://imgh.in/host/f2d7gl" alt="CricHype"></a><button class="dclose" aria-label="Close menu"><b></b><b></b></button></div>
   <label class="dr-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Search matches &amp; sports" autocomplete="off" enterkeyhint="search" aria-label="Search"></label>
   <div class="dr-scroll"><nav class="dr-nav" aria-label="Sections"></nav><div class="dr-results" hidden></div></div>
   <div class="dr-foot" style="--i: 9"><a class="dr-login" href="#">Sign in / Sign up</a><p class="dr-legal"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Support</a></p></div>
@@ -772,32 +633,7 @@ const esc = (s) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
 
-const realSlides = [...viewport.children];
-const matches = realSlides.map((slide, i) => {
-  const teams = slide.querySelector(".teams");
-  return {
-    id: i,
-    label: {live: "LIVE", upcoming: "UPCOMING", result: "COMPLETED"}[slide.dataset.t],
-    home: teams.firstChild.textContent.trim(),
-    away: teams.lastChild.textContent.trim(),
-    series: slide.querySelector(".series").textContent.trim(),
-    url: slide.querySelector(".watch").href,
-    portrait: slide.querySelector(".poster").getAttribute("src"),
-    landscape: slide.querySelector("source").getAttribute("srcset")
-  };
-});
-const N = realSlides.length;
-function makeClone(slide) {
-  const clone = slide.cloneNode(true);
-  clone.classList.add("clone");
-  clone.classList.remove("on");
-  clone.setAttribute("aria-hidden", "true");
-  clone.inert = true;
-  clone.querySelector(".poster").removeAttribute("fetchpriority");
-  return clone;
-}
-viewport.prepend(makeClone(realSlides[N - 1]));
-viewport.append(makeClone(realSlides[0]));
+let matches = [];
 
 const TYPE = { LIVE: "live", COMPLETED: "result", UPCOMING: "upcoming" };
 const typeOf = (m) => TYPE[m.label] || "result";
@@ -813,451 +649,13 @@ const BTN = {
   },
 };
 const TAG = { live: "LIVE", result: "RESULT", upcoming: "UPCOMING" };
-/* Hero articles are written directly in HTML above. */
-const slides = [...viewport.children];
-/* first/last are cloned at the ends so a neighbour card always shows on both sides */
-[slides[0], slides[N + 1]].forEach((c) => {
-  c.classList.add("clone");
-  c.setAttribute("aria-hidden", "true");
-  c.inert = true;
-});
-slides.forEach((s) =>
-  [...s.querySelector(".info").children].forEach((c, k) => c.style.setProperty("--k", k)),
-);
-dots.innerHTML = matches
-  .map(
-    (m, i) =>
-      `<button class="dot" data-t="${typeOf(m)}" aria-label="Show match ${i + 1}"><span class="bar"></span></button>`,
-  )
-  .join("");
 
-const AUTOPLAY = 7000,
-  SLIDE_MS = 1000,
-  SLOW = 900,
-  FAST = 450;
-const reduced = matchMedia("(prefers-reduced-motion:reduce)");
-let desk = media.matches,
-  cur = 0,
-  pos = 1,
-  anim = 0,
-  autoTimer,
-  settleT,
-  touching = false,
-  ticking = false;
-/* ===== landscape engine: seamless transform slider (virtual offsets, no clones) ===== */
-const rs = slides.slice(1, N + 1);
-const half = N >> 1,
-  min = -half,
-  max = N - 1 - half;
-let vo = rs.map((_, i) => ((i + half) % N) - half);
-let moving = false,
-  pend = 0,
-  pdir = 1,
-  queued = 0,
-  tm,
-  drag = null,
-  suppress = false,
-  dragFrame = 0,
-  modeVersion = 0;
-const put = (i, snap) => {
-  const s = rs[i];
-  if (snap) {
-    s.style.transition = "none";
-    s.style.setProperty("--o", vo[i]);
-    requestAnimationFrame(() => requestAnimationFrame(() => (s.style.transition = "")));
-  } else s.style.setProperty("--o", vo[i]);
-};
-const normalize = () =>
-  vo.forEach((v, i) => {
-    if (v > max || v < min) {
-      vo[i] = v > max ? v - N : v + N;
-      put(i, true);
-    }
-  });
-function step(dir) {
-  const version = modeVersion;
-  moving = true;
-  normalize();
-  if (dir > 0) {
-    const i = vo.indexOf(min);
-    vo[i] = max + 1;
-    put(i, true);
-  }
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      if (version !== modeVersion) return;
-      cur = (cur + dir + N) % N;
-      viewport.style.setProperty("--dur", (pend ? FAST : SLOW) + "ms");
-      vo.forEach((_, i) => {
-        vo[i] -= dir;
-        put(i);
-      });
-      viewport.style.setProperty("--dx", "0px");
-      mark();
-      clearTimeout(tm);
-      tm = setTimeout(done, (pend ? FAST : SLOW) + 40);
-    }),
-  );
-}
-function done() {
-  moving = false;
-  normalize();
-  if (pend > 0) {
-    pend--;
-    step(pdir);
-  } else if (queued) {
-    const d = queued;
-    queued = 0;
-    step(d);
-  }
-}
-function nav(dir, count = 1) {
-  if (moving) {
-    queued = dir;
-    return;
-  }
-  pend = count - 1;
-  pdir = dir;
-  step(dir);
-}
-
-/* ===== portrait engine: native scroll-snap with looped clones + poster drift ===== */
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-/* real match i lives at slides[i+1]; slides[0] and slides[N+1] are the loop clones */
-const target = (i) => {
-  const s = slides[i + 1];
-  return s.offsetLeft - (viewport.clientWidth - s.offsetWidth) / 2;
-};
-function stopAnim() {
-  cancelAnimationFrame(anim);
-  anim = 0;
-  viewport.style.scrollSnapType = "";
-}
-function jump(left) {
-  viewport.classList.add("snap");
-  viewport.style.scrollSnapType = "none";
-  viewport.scrollLeft = left;
-  update();
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      viewport.classList.remove("snap");
-      if (!anim) viewport.style.scrollSnapType = "";
-    }),
-  );
-}
-function settle() {
-  if (desk || anim || touching) return;
-  const c = viewport.scrollLeft + viewport.clientWidth / 2;
-  let p = 0,
-    bd = 1e9;
-  slides.forEach((s, i) => {
-    const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c);
-    if (d < bd) {
-      bd = d;
-      p = i;
-    }
-  });
-  if (p === 0) jump(target(N - 1));
-  else if (p === N + 1) jump(target(0));
-}
-function goTo(i, ms) {
-  stopAnim();
-  const from = viewport.scrollLeft,
-    to = target(i),
-    d = to - from;
-  if (reduced.matches || Math.abs(d) < 1) {
-    viewport.scrollLeft = to;
-    settle();
-    return;
-  }
-  const dur = ms || SLIDE_MS,
-    t0 = performance.now();
-  viewport.style.scrollSnapType = "none";
-  const tick = (now) => {
-    const p = Math.min(1, (now - t0) / dur);
-    viewport.scrollLeft = from + d * ease(p);
-    if (p < 1) anim = requestAnimationFrame(tick);
-    else {
-      stopAnim();
-      settle();
-    }
-  };
-  anim = requestAnimationFrame(tick);
-}
-function update() {
-  if (desk) return;
-  const c = viewport.scrollLeft + viewport.clientWidth / 2;
-  let best = 0,
-    bd = 1e9;
-  slides.forEach((s, i) => {
-    const w = s.offsetWidth,
-      d = Math.max(-1.5, Math.min(1.5, (s.offsetLeft + w / 2 - c) / w));
-    s.style.setProperty("--px", (-0.2 * w * d * Math.abs(d)).toFixed(2) + "px");
-    if (Math.abs(d) < bd) {
-      bd = Math.abs(d);
-      best = i;
-    }
-  });
-  if (best !== pos) {
-    pos = best;
-    cur = (best - 1 + N) % N;
-    mark();
-  }
-}
-viewport.addEventListener(
-  "scroll",
-  () => {
-    if (desk) return;
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        update();
-      });
-    }
-    clearTimeout(settleT);
-    settleT = setTimeout(settle, 140);
-  },
-  { passive: true },
-);
-["pointerdown", "touchstart", "wheel"].forEach((ev) =>
-  viewport.addEventListener(
-    ev,
-    () => {
-      if (desk) return;
-      stopAnim();
-      if (ev !== "wheel") {
-        touching = true;
-      }
-    },
-    { passive: true },
-  ),
-);
-["pointerup", "pointercancel", "touchend"].forEach((ev) =>
-  addEventListener(ev, () => {
-    touching = false;
-    if (desk) return;
-    clearTimeout(settleT);
-    settleT = setTimeout(settle, 160);
-  }),
-);
-
-/* ===== shared ===== */
-const go = (dir) => (desk ? nav(dir) : goTo(cur + dir));
-function setMode() {
-  ++modeVersion;
-  desk = media.matches;
-  stopAnim();
-  clearTimeout(settleT);
-  cancelAnimationFrame(dragFrame);
-  dragFrame = 0;
-  touching = false;
-  viewport.classList.add("mode-switch");
-  slides.forEach((s) => {
-    s.style.removeProperty("--o");
-    s.style.removeProperty("--px");
-    s.style.transition = "";
-  });
-  viewport.style.removeProperty("--dx");
-  viewport.classList.remove("dragging", "snap");
-  moving = false;
-  pend = 0;
-  queued = 0;
-  clearTimeout(tm);
-  drag = null;
-  if (desk) {
-    vo = rs.map((_, i) => ((((i - cur + half) % N) + N) % N) - half);
-    rs.forEach((s, i) => s.style.setProperty("--o", vo[i]));
-    viewport.scrollLeft = 0;
-  } else {
-    viewport.scrollLeft = target(cur);
-    pos = cur + 1;
-    update();
-  }
-  mark();
-  void viewport.offsetWidth;
-  viewport.classList.remove("mode-switch");
-}
-addEventListener("resize", () => {
-  if (desk !== media.matches) {
-    setMode();
-    return;
-  }
-  if (!desk) {
-    stopAnim();
-    viewport.scrollLeft = target(cur);
-  }
-});
-
-function restartBar() {
-  clearTimeout(autoTimer);
-  const b = dots.children[cur]?.firstElementChild;
-  if (b) {
-    b.getAnimations().forEach((a) => a.cancel());
-    b.style.animation = "none";
-    if (!document.hidden && !reduced.matches)
-      b.animate([{ transform: "translateX(-100%)" }, { transform: "translateX(0)" }], {
-        duration: AUTOPLAY,
-        fill: "forwards",
-      });
-  }
-  if (!document.hidden && !reduced.matches)
-    autoTimer = setTimeout(() => {
-      if (desk) {
-        if (moving || drag) restartBar();
-        else nav(1);
-      } else {
-        if (touching) restartBar();
-        else goTo(cur + 1);
-      }
-    }, AUTOPLAY);
-}
-document.addEventListener("visibilitychange", restartBar);
-reduced.addEventListener("change", restartBar);
-
-function mark() {
-  const on = desk ? cur + 1 : pos;
-  slides.forEach((s, i) => {
-    const a = i === on;
-    s.classList.toggle("on", a);
-    s.setAttribute("aria-hidden", String(!a));
-    s.inert = desk ? !a : s.classList.contains("clone");
-  });
-  [...dots.children].forEach((b, i) => {
-    b.classList.toggle("active", i === cur);
-    b.setAttribute("aria-current", String(i === cur));
-  });
-  if (!mark.f) {
-    mark.f = 1;
-    updateAmbient();
-  } else {
-    clearTimeout(mark.a);
-    mark.a = setTimeout(updateAmbient, 450);
-  }
-  restartBar();
-}
-[...dots.children].forEach(
-  (b, i) =>
-    (b.onclick = () => {
-      if (desk) {
-        const f = (i - cur + N) % N;
-        if (!f || moving) return;
-        f <= N / 2 ? nav(1, f) : nav(-1, N - f);
-      } else if (i !== cur) goTo(i);
-    }),
-);
-$(".prev").onclick = () => go(-1);
-$(".next").onclick = () => go(1);
-viewport.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-    e.preventDefault();
-    go(e.key === "ArrowRight" ? 1 : -1);
-  }
-});
-
-/* landscape drag / swipe: slides follow the pointer, then glide */
-viewport.addEventListener("dragstart", (e) => e.preventDefault());
-viewport.addEventListener("pointerdown", (e) => {
-  if (!desk || moving || e.button > 0) return;
-  drag = {
-    x: e.clientX,
-    y: e.clientY,
-    id: e.pointerId,
-    dx: 0,
-    on: false,
-    w: rs[0].offsetWidth,
-  };
-});
-viewport.addEventListener("pointermove", (e) => {
-  if (!drag || e.pointerId !== drag.id) return;
-  const dx = e.clientX - drag.x,
-    dy = e.clientY - drag.y;
-  if (!drag.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
-    drag.on = true;
-    viewport.setPointerCapture(e.pointerId);
-    viewport.classList.add("dragging");
-  }
-  if (drag.on) {
-    drag.dx = Math.max(-drag.w, Math.min(drag.w, dx));
-    if (!dragFrame)
-      dragFrame = requestAnimationFrame(() => {
-        dragFrame = 0;
-        if (drag) viewport.style.setProperty("--dx", drag.dx + "px");
-      });
-  }
-});
-function release(cancel) {
-  if (!drag) return;
-  cancelAnimationFrame(dragFrame);
-  dragFrame = 0;
-  const d = drag;
-  drag = null;
-  suppress = d.on;
-  viewport.classList.remove("dragging");
-  if (d.on) {
-    if (!cancel && Math.abs(d.dx) > Math.min(60, d.w * 0.15)) nav(d.dx < 0 ? 1 : -1);
-    else viewport.style.setProperty("--dx", "0px");
-  }
-  setTimeout(() => (suppress = false));
-}
-viewport.addEventListener("pointerup", () => release(false));
-viewport.addEventListener("pointercancel", () => release(true));
-viewport.addEventListener(
-  "click",
-  (e) => {
-    if (suppress) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  },
-  true,
-);
-/* the whole card behaves like its button */
-viewport.addEventListener("click", (e) => {
-  if (e.defaultPrevented || e.target.closest("a")) return;
-  const sl = e.target.closest(".slide");
-  if (!sl || sl.classList.contains("clone")) return;
-  const a = sl.querySelector(".watch");
-  if (a) location.href = a.href;
-});
-
-/* ambient glow (cross-fades two pre-blurred layers; size is updated only on resize) */
-const layers = [...document.querySelectorAll(".ambient-layer")];
-let slot = 0,
-  akey = "",
-  aver = 0;
-function updateAmbient() {
-  if (media.matches) {
-    ++aver;
-    akey = "";
-    return;
-  }
-  const m = matches[cur],
-    url = m.portrait,
-    key = m.id + media.matches;
-  if (key === akey) return;
-  akey = key;
-  const v = ++aver,
-    img = new Image();
-  img.onload = () => {
-    if (v !== aver) return;
-    slot = 1 - slot;
-    layers[slot].style.backgroundImage = `url("${url.replace(/"/g, "%22")}")`;
-    layers[slot].classList.add("visible");
-    layers[1 - slot].classList.remove("visible");
-  };
-  img.src = url;
-}
 new ResizeObserver(() =>
   document.documentElement.style.setProperty(
     "--ah",
     header.offsetHeight + viewport.offsetHeight + "px",
   ),
 ).observe(viewport);
-media.addEventListener("change", () => {
-  setMode();
-  updateAmbient();
-});
 
 /* header + live rail + menu */
 const sync = () => header.classList.toggle("scrolled", scrollY > 24);
@@ -1456,16 +854,562 @@ function endDrag(cancel) {
 drawer.addEventListener("pointerup", () => endDrag(false));
 drawer.addEventListener("pointercancel", () => endDrag(true));
 
-/* Static hero HTML is ready immediately; images load normally. */
+/* ===== HERO CAROUSEL: slides are built from JSON (see HERO_JSON_URL in <head>) ===== */
+const heroStr = (v) => (v == null ? "" : String(v).trim());
+const heroHref = (u) => (/^\s*(javascript|vbscript|data):/i.test(u) ? "#" : u);
+const heroSrc = (u) => (/^\s*(javascript|vbscript):/i.test(u) ? "" : u);
+const heroKind = (v) => {
+  v = heroStr(v).toLowerCase();
+  return v === "upcoming" || v === "scheduled"
+    ? "upcoming"
+    : v === "result" || v === "completed" || v === "complete"
+      ? "result"
+      : "live";
+};
+const HERO_BTN = { live: "WATCH NOW", result: BTN.result.t, upcoming: BTN.upcoming.t };
+
+function heroList(data) {
+  const arr = Array.isArray(data) ? data : data && (data.slides || data.matches || data.hero);
+  if (!Array.isArray(arr)) return null;
+  return arr.filter((s, i) => {
+    const ok = s && typeof s === "object" && heroStr(s.home) && heroStr(s.away) && (heroStr(s.portrait) || heroStr(s.landscape));
+    if (!ok) console.warn("Hero JSON: slide " + (i + 1) + " skipped (needs home, away and portrait or landscape).");
+    return ok;
+  });
+}
+
+function heroSlideHTML(s, i) {
+  const t = heroKind(s.label || s.type),
+    home = heroStr(s.home),
+    away = heroStr(s.away),
+    series = heroStr(s.series),
+    port = heroSrc(heroStr(s.portrait)) || heroSrc(heroStr(s.landscape)),
+    land = heroSrc(heroStr(s.landscape)) || port,
+    btn = heroStr(s.button) || HERO_BTN[t],
+    aria = heroStr(s.ariaLabel) || home + " versus " + away,
+    alt = heroStr(s.alt) || home + " vs " + away + (series ? ", " + series : "");
+  return `<article class="slide" data-t="${t}" aria-label="${esc(aria)}" aria-hidden="true">
+  <picture>
+    <source media="(min-width:768px)" srcset="${esc(land)}">
+    <img class="poster" src="${esc(port)}" alt="${esc(alt)}" draggable="false" decoding="async"${i === 0 ? ' fetchpriority="high"' : ""}>
+  </picture>
+  <div class="shade"></div>
+  <div class="info">
+    <span class="tag"><i></i>${TAG[t]}</span>
+    <p class="series">${esc(series)}</p>
+    <h2 class="teams">${esc(home)}<span class="versus">∨</span>${esc(away)}</h2>
+    <p class="status">${esc(heroStr(s.status))}</p>
+    <a class="watch" href="${esc(heroHref(heroStr(s.url)))}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${BTN[t].i}</svg></span> ${esc(btn)} </a>
+  </div>
+</article>`;
+}
+
+/* ItemList structured data for the featured matches (generated from the JSON, so it never goes stale) */
+function heroLD(list) {
+  try {
+    const items = [];
+    list.forEach((s) => {
+      const u = heroHref(heroStr(s.url));
+      if (!u || u === "#") return;
+      const series = heroStr(s.series);
+      items.push({
+        "@type": "ListItem",
+        position: items.length + 1,
+        name: heroStr(s.home) + " vs " + heroStr(s.away) + (series ? " – " + series : ""),
+        url: new URL(u, siteUrl).href,
+      });
+    });
+    if (!items.length) return;
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.id = "ld-hero";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Featured live cricket and football matches",
+      itemListElement: items,
+    });
+    document.head.appendChild(ld);
+  } catch (e) {}
+}
+
+function initHero(list) {
+  viewport.innerHTML = list.map(heroSlideHTML).join("\n");
+
+const realSlides = [...viewport.children];
+matches = realSlides.map((slide, i) => {
+  const teams = slide.querySelector(".teams");
+  return {
+    id: i,
+    label: {live: "LIVE", upcoming: "UPCOMING", result: "COMPLETED"}[slide.dataset.t],
+    home: teams.firstChild.textContent.trim(),
+    away: teams.lastChild.textContent.trim(),
+    series: slide.querySelector(".series").textContent.trim(),
+    url: slide.querySelector(".watch").href,
+    portrait: slide.querySelector(".poster").getAttribute("src"),
+    landscape: slide.querySelector("source").getAttribute("srcset")
+  };
+});
+const N = realSlides.length;
+function makeClone(slide) {
+  const clone = slide.cloneNode(true);
+  clone.classList.add("clone");
+  clone.classList.remove("on");
+  clone.setAttribute("aria-hidden", "true");
+  clone.inert = true;
+  clone.querySelector(".poster").removeAttribute("fetchpriority");
+  return clone;
+}
+viewport.prepend(makeClone(realSlides[N - 1]));
+viewport.append(makeClone(realSlides[0]));
+
+const slides = [...viewport.children];
+/* first/last are cloned at the ends so a neighbour card always shows on both sides */
+[slides[0], slides[N + 1]].forEach((c) => {
+  c.classList.add("clone");
+  c.setAttribute("aria-hidden", "true");
+  c.inert = true;
+});
+slides.forEach((s) =>
+  [...s.querySelector(".info").children].forEach((c, k) => c.style.setProperty("--k", k)),
+);
+dots.innerHTML = matches
+  .map(
+    (m, i) =>
+      `<button class="dot" data-t="${typeOf(m)}" aria-label="Show match ${i + 1}"><span class="bar"></span></button>`,
+  )
+  .join("");
+
+const AUTOPLAY = 7000,
+  SLIDE_MS = 1000,
+  SLOW = 900,
+  FAST = 450;
+const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+let desk = media.matches,
+  cur = 0,
+  pos = 1,
+  anim = 0,
+  autoTimer,
+  settleT,
+  touching = false,
+  ticking = false;
+/* ===== landscape engine: seamless transform slider (virtual offsets, no clones) ===== */
+const rs = slides.slice(1, N + 1);
+const half = N >> 1,
+  min = -half,
+  max = N - 1 - half;
+let vo = rs.map((_, i) => ((i + half) % N) - half);
+let moving = false,
+  pend = 0,
+  pdir = 1,
+  queued = 0,
+  tm,
+  drag = null,
+  suppress = false,
+  dragFrame = 0,
+  modeVersion = 0;
+const put = (i, snap) => {
+  const s = rs[i];
+  if (snap) {
+    s.style.transition = "none";
+    s.style.setProperty("--o", vo[i]);
+    requestAnimationFrame(() => requestAnimationFrame(() => (s.style.transition = "")));
+  } else s.style.setProperty("--o", vo[i]);
+};
+const normalize = () =>
+  vo.forEach((v, i) => {
+    if (v > max || v < min) {
+      vo[i] = v > max ? v - N : v + N;
+      put(i, true);
+    }
+  });
+function step(dir) {
+  const version = modeVersion;
+  moving = true;
+  normalize();
+  if (dir > 0) {
+    const i = vo.indexOf(min);
+    vo[i] = max + 1;
+    put(i, true);
+  }
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      if (version !== modeVersion) return;
+      cur = (cur + dir + N) % N;
+      viewport.style.setProperty("--dur", (pend ? FAST : SLOW) + "ms");
+      vo.forEach((_, i) => {
+        vo[i] -= dir;
+        put(i);
+      });
+      viewport.style.setProperty("--dx", "0px");
+      mark();
+      clearTimeout(tm);
+      tm = setTimeout(done, (pend ? FAST : SLOW) + 40);
+    }),
+  );
+}
+function done() {
+  moving = false;
+  normalize();
+  if (pend > 0) {
+    pend--;
+    step(pdir);
+  } else if (queued) {
+    const d = queued;
+    queued = 0;
+    step(d);
+  }
+}
+function nav(dir, count = 1) {
+  if (N < 2) return;
+  if (moving) {
+    queued = dir;
+    return;
+  }
+  pend = count - 1;
+  pdir = dir;
+  step(dir);
+}
+
+/* ===== portrait engine: native scroll-snap with looped clones + poster drift ===== */
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+/* real match i lives at slides[i+1]; slides[0] and slides[N+1] are the loop clones */
+const target = (i) => {
+  const s = slides[i + 1];
+  return s.offsetLeft - (viewport.clientWidth - s.offsetWidth) / 2;
+};
+function stopAnim() {
+  cancelAnimationFrame(anim);
+  anim = 0;
+  viewport.style.scrollSnapType = "";
+}
+function jump(left) {
+  viewport.classList.add("snap");
+  viewport.style.scrollSnapType = "none";
+  viewport.scrollLeft = left;
+  update();
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      viewport.classList.remove("snap");
+      if (!anim) viewport.style.scrollSnapType = "";
+    }),
+  );
+}
+function settle() {
+  if (desk || anim || touching) return;
+  const c = viewport.scrollLeft + viewport.clientWidth / 2;
+  let p = 0,
+    bd = 1e9;
+  slides.forEach((s, i) => {
+    const d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - c);
+    if (d < bd) {
+      bd = d;
+      p = i;
+    }
+  });
+  if (p === 0) jump(target(N - 1));
+  else if (p === N + 1) jump(target(0));
+}
+function goTo(i, ms) {
+  if (N < 2) return;
+  stopAnim();
+  const from = viewport.scrollLeft,
+    to = target(i),
+    d = to - from;
+  if (reduced.matches || Math.abs(d) < 1) {
+    viewport.scrollLeft = to;
+    settle();
+    return;
+  }
+  const dur = ms || SLIDE_MS,
+    t0 = performance.now();
+  viewport.style.scrollSnapType = "none";
+  const tick = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    viewport.scrollLeft = from + d * ease(p);
+    if (p < 1) anim = requestAnimationFrame(tick);
+    else {
+      stopAnim();
+      settle();
+    }
+  };
+  anim = requestAnimationFrame(tick);
+}
+function update() {
+  if (desk) return;
+  const c = viewport.scrollLeft + viewport.clientWidth / 2;
+  let best = 0,
+    bd = 1e9;
+  slides.forEach((s, i) => {
+    const w = s.offsetWidth,
+      d = Math.max(-1.5, Math.min(1.5, (s.offsetLeft + w / 2 - c) / w));
+    s.style.setProperty("--px", (-0.2 * w * d * Math.abs(d)).toFixed(2) + "px");
+    if (Math.abs(d) < bd) {
+      bd = Math.abs(d);
+      best = i;
+    }
+  });
+  if (best !== pos) {
+    pos = best;
+    cur = (best - 1 + N) % N;
+    mark();
+  }
+}
+viewport.addEventListener(
+  "scroll",
+  () => {
+    if (desk) return;
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        update();
+      });
+    }
+    clearTimeout(settleT);
+    settleT = setTimeout(settle, 140);
+  },
+  { passive: true },
+);
+["pointerdown", "touchstart", "wheel"].forEach((ev) =>
+  viewport.addEventListener(
+    ev,
+    () => {
+      if (desk) return;
+      stopAnim();
+      if (ev !== "wheel") {
+        touching = true;
+      }
+    },
+    { passive: true },
+  ),
+);
+["pointerup", "pointercancel", "touchend"].forEach((ev) =>
+  addEventListener(ev, () => {
+    touching = false;
+    if (desk) return;
+    clearTimeout(settleT);
+    settleT = setTimeout(settle, 160);
+  }),
+);
+
+/* ===== shared ===== */
+const go = (dir) => (desk ? nav(dir) : goTo(cur + dir));
+function setMode() {
+  ++modeVersion;
+  desk = media.matches;
+  stopAnim();
+  clearTimeout(settleT);
+  cancelAnimationFrame(dragFrame);
+  dragFrame = 0;
+  touching = false;
+  viewport.classList.add("mode-switch");
+  slides.forEach((s) => {
+    s.style.removeProperty("--o");
+    s.style.removeProperty("--px");
+    s.style.transition = "";
+  });
+  viewport.style.removeProperty("--dx");
+  viewport.classList.remove("dragging", "snap");
+  moving = false;
+  pend = 0;
+  queued = 0;
+  clearTimeout(tm);
+  drag = null;
+  if (desk) {
+    vo = rs.map((_, i) => ((((i - cur + half) % N) + N) % N) - half);
+    rs.forEach((s, i) => s.style.setProperty("--o", vo[i]));
+    viewport.scrollLeft = 0;
+  } else {
+    viewport.scrollLeft = target(cur);
+    pos = cur + 1;
+    update();
+  }
+  mark();
+  void viewport.offsetWidth;
+  viewport.classList.remove("mode-switch");
+}
+addEventListener("resize", () => {
+  if (desk !== media.matches) {
+    setMode();
+    return;
+  }
+  if (!desk) {
+    stopAnim();
+    viewport.scrollLeft = target(cur);
+  }
+});
+
+function restartBar() {
+  clearTimeout(autoTimer);
+  const b = dots.children[cur]?.firstElementChild;
+  if (b) {
+    b.getAnimations().forEach((a) => a.cancel());
+    b.style.animation = "none";
+    if (!document.hidden && !reduced.matches)
+      b.animate([{ transform: "translateX(-100%)" }, { transform: "translateX(0)" }], {
+        duration: AUTOPLAY,
+        fill: "forwards",
+      });
+  }
+  if (N > 1 && !document.hidden && !reduced.matches)
+    autoTimer = setTimeout(() => {
+      if (desk) {
+        if (moving || drag) restartBar();
+        else nav(1);
+      } else {
+        if (touching) restartBar();
+        else goTo(cur + 1);
+      }
+    }, AUTOPLAY);
+}
+document.addEventListener("visibilitychange", restartBar);
+reduced.addEventListener("change", restartBar);
+
+function mark() {
+  const on = desk ? cur + 1 : pos;
+  slides.forEach((s, i) => {
+    const a = i === on;
+    s.classList.toggle("on", a);
+    s.setAttribute("aria-hidden", String(!a));
+    s.inert = desk ? !a : s.classList.contains("clone");
+  });
+  [...dots.children].forEach((b, i) => {
+    b.classList.toggle("active", i === cur);
+    b.setAttribute("aria-current", String(i === cur));
+  });
+  if (!mark.f) {
+    mark.f = 1;
+    updateAmbient();
+  } else {
+    clearTimeout(mark.a);
+    mark.a = setTimeout(updateAmbient, 450);
+  }
+  restartBar();
+}
+[...dots.children].forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      if (desk) {
+        const f = (i - cur + N) % N;
+        if (!f || moving) return;
+        f <= N / 2 ? nav(1, f) : nav(-1, N - f);
+      } else if (i !== cur) goTo(i);
+    }),
+);
+$(".prev").onclick = () => go(-1);
+$(".next").onclick = () => go(1);
+viewport.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    go(e.key === "ArrowRight" ? 1 : -1);
+  }
+});
+
+/* landscape drag / swipe: slides follow the pointer, then glide */
+viewport.addEventListener("dragstart", (e) => e.preventDefault());
+viewport.addEventListener("pointerdown", (e) => {
+  if (!desk || moving || e.button > 0) return;
+  drag = {
+    x: e.clientX,
+    y: e.clientY,
+    id: e.pointerId,
+    dx: 0,
+    on: false,
+    w: rs[0].offsetWidth,
+  };
+});
+viewport.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x,
+    dy = e.clientY - drag.y;
+  if (!drag.on && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+    drag.on = true;
+    viewport.setPointerCapture(e.pointerId);
+    viewport.classList.add("dragging");
+  }
+  if (drag.on) {
+    drag.dx = Math.max(-drag.w, Math.min(drag.w, dx));
+    if (!dragFrame)
+      dragFrame = requestAnimationFrame(() => {
+        dragFrame = 0;
+        if (drag) viewport.style.setProperty("--dx", drag.dx + "px");
+      });
+  }
+});
+function release(cancel) {
+  if (!drag) return;
+  cancelAnimationFrame(dragFrame);
+  dragFrame = 0;
+  const d = drag;
+  drag = null;
+  suppress = d.on;
+  viewport.classList.remove("dragging");
+  if (d.on) {
+    if (!cancel && Math.abs(d.dx) > Math.min(60, d.w * 0.15)) nav(d.dx < 0 ? 1 : -1);
+    else viewport.style.setProperty("--dx", "0px");
+  }
+  setTimeout(() => (suppress = false));
+}
+viewport.addEventListener("pointerup", () => release(false));
+viewport.addEventListener("pointercancel", () => release(true));
+viewport.addEventListener(
+  "click",
+  (e) => {
+    if (suppress) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  },
+  true,
+);
+/* the whole card behaves like its button */
+viewport.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.target.closest("a")) return;
+  const sl = e.target.closest(".slide");
+  if (!sl || sl.classList.contains("clone")) return;
+  const a = sl.querySelector(".watch");
+  if (a) location.href = a.href;
+});
+
+/* ambient glow (cross-fades two pre-blurred layers; size is updated only on resize) */
+const layers = [...document.querySelectorAll(".ambient-layer")];
+let slot = 0,
+  akey = "",
+  aver = 0;
+function updateAmbient() {
+  if (media.matches) {
+    ++aver;
+    akey = "";
+    return;
+  }
+  const m = matches[cur],
+    url = m.portrait,
+    key = m.id + media.matches;
+  if (key === akey) return;
+  akey = key;
+  const v = ++aver,
+    img = new Image();
+  img.onload = () => {
+    if (v !== aver) return;
+    slot = 1 - slot;
+    layers[slot].style.backgroundImage = `url("${url.replace(/"/g, "%22")}")`;
+    layers[slot].classList.add("visible");
+    layers[1 - slot].classList.remove("visible");
+  };
+  img.src = url;
+}
+media.addEventListener("change", () => {
+  setMode();
+  updateAmbient();
+});
+
+/* Slides are built from JSON above; start the carousel. */
 setMode();
 document.body.classList.add("ready");
-</script>
+if (N < 2) hero.querySelectorAll(".arrow, .dots").forEach((e) => (e.hidden = true));
 
-<script>
-/* hero-smooth.js
-   Add this AFTER the main carousel <script> (the one that defines viewport, slides, update, updateAmbient)
-   and BEFORE the small "Static HTML is the AllrounderLive version" script.
-   Slide look, timing, autoplay, dots, drag and arrows are unchanged. */
+/* hero-smooth: smoother portrait scroll, glow swap after scrolling stops, poster pre-decode. */
 (function () {
   "use strict";
 
@@ -1479,7 +1423,7 @@ document.body.classList.add("ready");
   }
   new ResizeObserver(function () { geo = null; }).observe(viewport);
 
-  window.update = function () {
+  update = function () {
     if (desk) return;
     if (!geo || geoW !== viewport.clientWidth) measure();
     var c = viewport.scrollLeft + viewport.clientWidth / 2,
@@ -1500,7 +1444,7 @@ document.body.classList.add("ready");
   var lastScroll = 0;
   viewport.addEventListener("scroll", function () { lastScroll = performance.now(); }, { passive: true });
 
-  window.updateAmbient = function () {
+  updateAmbient = function () {
     if (media.matches) { ++aver; akey = ""; return; }
     var m = matches[cur], url = m.portrait, key = m.id + media.matches;
     if (key === akey) return;
@@ -1540,25 +1484,20 @@ document.body.classList.add("ready");
   else addEventListener("load", function () { ric(warm); });
   media.addEventListener("change", function () { setTimeout(function () { ric(warm); }, 300); });
 })();
-</script>
 
-<script>
-  /* Static HTML is the AllrounderLive version; this switches the brand text for matchdekho.in only. */
-  (function () {
-    try {
-      if (typeof isMatchDekho === "undefined" || !isMatchDekho) return;
-      var h = document.getElementById("seoH1"), p = document.getElementById("seoP");
-      if (h) h.textContent = "Match Dekho – Live Sports Updates, Football, Cricket & Match Highlights";
-      if (p) p.textContent = "Match Dekho (matchdekho.in) brings you live sports updates, football and cricket fixtures, match highlights, schedules and real-time scores.";
-      var re = /allrounder\s?live/gi;
-      var swap = function (m) { return m === m.toUpperCase() ? "MATCHDEKHO" : "MatchDekho"; };
-      document.querySelectorAll("[aria-label]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("aria-label").replace(re, swap)); });
-      document.querySelectorAll("img[alt]").forEach(function (el) { el.setAttribute("alt", el.getAttribute("alt").replace(re, swap)); });
-      document.querySelectorAll(".mf-eyebrow, .mf-copyright").forEach(function (el) {
-        el.childNodes.forEach(function (n) { if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(re, swap); });
-      });
-    } catch (e) {}
-  })();
+}
+
+/* JSON was requested in <head>; build the carousel as soon as it arrives. */
+heroDataPromise.then((remote) => {
+  const list = heroList(remote);
+  if (!list || !list.length) {
+    hero.hidden = true;
+    document.body.classList.add("ready");
+    return;
+  }
+  heroLD(list);
+  initHero(list);
+});
 </script>
 </body>
-    </html>
+</html>
