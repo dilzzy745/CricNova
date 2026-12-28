@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+l<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#08090d">
-  <title>MatchDekho | All Sports</title>
+  <title>CRICHYPE | All Sports</title>
 
   <link rel="preload" href="https://allrounderlive.live/font.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
@@ -46,7 +46,7 @@
     [hidden] { display: none !important; }
     html.lock { overflow: hidden; }
 
-    /* ===== MATCHDEKHO HEADER: DARK NAVY -> BLACK ===== */
+    /* ===== CRICHYPE HEADER: DARK NAVY -> BLACK ===== */
     .site-header {
       position: sticky;
       top: 0;
@@ -113,31 +113,31 @@
       --accent-soft: rgba(255,100,18,.12);
     }
 
-    /* ===== FANCODE-STYLE WHATSAPP UPDATE STRIP ===== */
-    .wa-strip {
+    /* ===== FANCODE-STYLE TELEGRAM UPDATE STRIP ===== */
+    .tg-strip {
       display: flex; align-items: center; gap: 11px;
       margin: 18px 4% 4px; padding: 12px 14px;
-      background: linear-gradient(100deg,#111c1a,#10171a 70%,#111620);
-      border: 1px solid #2a3934; border-radius: 6px;
+      background: linear-gradient(100deg,#111a22,#10161d 70%,#111620);
+      border: 1px solid #2a3844; border-radius: 6px;
     }
     .strip-icon {
       display: grid; place-items: center; flex: 0 0 39px; height: 39px;
-      border: 1px solid rgba(37,211,102,.25); border-radius: 8px;
-      color: #25d366; background: rgba(37,211,102,.08);
+      border: 1px solid rgba(42,171,238,.3); border-radius: 8px;
+      color: #2aabee; background: rgba(42,171,238,.1);
     }
     .strip-icon svg { width: 21px; height: 21px; }
     .strip-text { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 3px; }
     .strip-text .t1 { color: #f0f1f4; font-size: 12px; font-weight: 750; line-height: 1.3; }
-    .strip-text .t2 { color: #89968e; font-size: 11px; line-height: 1.3; }
+    .strip-text .t2 { color: #8995a0; font-size: 11px; line-height: 1.3; }
     .strip-cta {
       display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0;
       min-width: 65px; min-height: 34px; padding: 6px 12px;
-      color: #0b1a12; border: 1px solid #28d369; background: #28d369;
+      color: #fff; border: 1px solid #2aabee; background: #2aabee;
       border-radius: 4px; font-size: 11px; font-weight: 800;
       transition: transform .2s,background .2s;
     }
-    .strip-cta:hover { background: #4be288; transform: translateY(-1px); }
-    .strip-close { display: grid; place-items: center; flex: 0 0 25px; height: 25px; color: #8d9895; background: none; border: 0; border-radius: 4px; }
+    .strip-cta:hover { background: #4cbdf5; transform: translateY(-1px); }
+    .strip-close { display: grid; place-items: center; flex: 0 0 25px; height: 25px; color: #8d97a0; background: none; border: 0; border-radius: 4px; }
     .strip-close:hover { color: #fff; background: #ffffff12; }
     .strip-close svg { height: 17px; width: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
 
@@ -278,23 +278,23 @@
     .chat-container { width: 100%; min-height: 70vh; overflow: hidden; border: 1px solid #252d39; border-radius: 6px; background: #101620; }
     .chat-container iframe { display: block; width: 100%; min-height: 70vh; height: 70vh; border: 0; }
 
-    /* ===== PREMIUM WHATSAPP POPUP (SHOWS ON EVERY RELOAD) ===== */
-    #waOverlay {
+    /* ===== PREMIUM TELEGRAM POPUP (SHOWS ON EVERY RELOAD) ===== */
+    #tgOverlay {
       position: fixed; inset: 0; z-index: 999999; display: none; align-items: center;
       justify-content: center; padding: 16px; overflow-y: auto;
       background: rgba(1,3,8,.85); backdrop-filter: blur(13px); -webkit-backdrop-filter: blur(13px);
     }
-    #waOverlay.show { display: flex; animation: overlayIn .22s ease both; }
-    #waCard {
+    #tgOverlay.show { display: flex; animation: overlayIn .22s ease both; }
+    #tgCard {
       position: relative; isolation: isolate; overflow: hidden; width: 100%; max-width: 424px;
       max-height: calc(100dvh - 32px); overflow-y: auto; border-radius: 15px;
       background: linear-gradient(145deg,#1b2430 0%,#111620 47%,#0d1119 100%);
       border: 1px solid #354151; box-shadow: 0 35px 105px rgba(0,0,0,.75),0 5px 20px rgba(0,0,0,.25);
       color: #f5f6f9; text-align: center; scrollbar-width: none;
     }
-    #waCard::-webkit-scrollbar { display: none; }
-    #waCard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; z-index: 4; height: 3px; background: linear-gradient(90deg,#ff6412,#ef9d37 30%,#28d369 75%,#128c7e); }
-    #waOverlay.show #waCard { animation: modalIn .42s cubic-bezier(.18,1,.32,1) both; }
+    #tgCard::-webkit-scrollbar { display: none; }
+    #tgCard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; z-index: 4; height: 3px; background: linear-gradient(90deg,#ff6412,#ef9d37 30%,#2aabee 75%,#1c7fc0); }
+    #tgOverlay.show #tgCard { animation: modalIn .42s cubic-bezier(.18,1,.32,1) both; }
     @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes modalIn { from { opacity: 0; transform: translateY(22px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .popup-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px 0; }
@@ -305,32 +305,32 @@
     .popup-close svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2; fill: none; }
     .popup-art {
       position: relative; height: 158px; display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(ellipse at 50% 56%,rgba(37,211,102,.16),transparent 48%);
+      background: radial-gradient(ellipse at 50% 56%,rgba(42,171,238,.18),transparent 48%);
       isolation: isolate;
     }
     .popup-art::before, .popup-art::after {
       content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
-      width: 122px; height: 122px; border: 1px solid rgba(37,211,102,.19); border-radius: 50%;
+      width: 122px; height: 122px; border: 1px solid rgba(42,171,238,.22); border-radius: 50%;
     }
-    .popup-art::after { width: 176px; height: 176px; border-color: rgba(37,211,102,.08); }
-    .popup-icon-wrap { position: relative; z-index: 2; display: grid; place-items: center; height: 88px; width: 88px; border-radius: 23px; transform: rotate(-8deg); background: linear-gradient(145deg,#44e889,#179a51); box-shadow: 0 18px 38px rgba(3,13,8,.65),0 0 65px rgba(37,211,102,.17),inset 0 1px 1px rgba(255,255,255,.35); }
+    .popup-art::after { width: 176px; height: 176px; border-color: rgba(42,171,238,.1); }
+    .popup-icon-wrap { position: relative; z-index: 2; display: grid; place-items: center; height: 88px; width: 88px; border-radius: 23px; transform: rotate(-8deg); background: linear-gradient(145deg,#37bbfe,#1e88c7); box-shadow: 0 18px 38px rgba(3,8,13,.65),0 0 65px rgba(42,171,238,.22),inset 0 1px 1px rgba(255,255,255,.35); }
     .popup-icon-wrap svg { width: 48px; height: 48px; fill: white; transform: rotate(8deg); }
     .popup-float { position: absolute; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; border: 1px solid #3a4756; color: #d8e4ea; background: #202b37; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
     .popup-float svg { height: 19px; width: 19px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
     .popup-float.first { top: 21px; left: 17%; transform: rotate(-12deg); }
     .popup-float.second { bottom: 14px; right: 17%; transform: rotate(11deg); }
     .popup-content { padding: 0 27px 27px; }
-    .popup-kicker { color: #53dc8f; font-weight: 800; letter-spacing: 1.6px; font-size: 10px; margin-bottom: 9px; }
-    #waCard h2 { margin: 0 0 9px; font-size: clamp(23px,5.4vw,30px); line-height: 1.12; letter-spacing: -.95px; font-weight: 800; }
-    #waCard p { margin: 0; color: #a3acb9; font-size: 13px; line-height: 1.6; }
+    .popup-kicker { color: #5cc8f5; font-weight: 800; letter-spacing: 1.6px; font-size: 10px; margin-bottom: 9px; }
+    #tgCard h2 { margin: 0 0 9px; font-size: clamp(23px,5.4vw,30px); line-height: 1.12; letter-spacing: -.95px; font-weight: 800; }
+    #tgCard p { margin: 0; color: #a3acb9; font-size: 13px; line-height: 1.6; }
     .popup-benefits { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 13px; padding: 20px 0 23px; }
     .popup-benefits span { display: inline-flex; align-items: center; gap: 5px; color: #c6cdd6; font-size: 11px; font-weight: 600; }
-    .popup-benefits svg { width: 14px; height: 14px; stroke: #3cdb80; fill: none; stroke-width: 2.3; }
-    .waBtns { display: flex; flex-direction: column; gap: 9px; }
-    .waBtn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; width: 100%; min-height: 46px; border-radius: 6px; font-weight: 800; font-size: 13px; transition: transform .2s, background .2s, border-color .2s; }
-    .waBtn:active { transform: scale(.985); }
-    #joinNow { order: -1; background: #25d366; color: #081910; border: 1px solid #25d366; box-shadow: 0 7px 20px -13px rgba(37,211,102,.9); }
-    #joinNow:hover { background: #4de189; }
+    .popup-benefits svg { width: 14px; height: 14px; stroke: #4cbdf5; fill: none; stroke-width: 2.3; }
+    .tgBtns { display: flex; flex-direction: column; gap: 9px; }
+    .tgBtn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; width: 100%; min-height: 46px; border-radius: 6px; font-weight: 800; font-size: 13px; transition: transform .2s, background .2s, border-color .2s; }
+    .tgBtn:active { transform: scale(.985); }
+    #joinNow { order: -1; background: #2aabee; color: #fff; border: 1px solid #2aabee; box-shadow: 0 7px 20px -13px rgba(42,171,238,.9); }
+    #joinNow:hover { background: #4cbdf5; }
     #joinNow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
     #joinedBtn { border: 1px solid #364251; color: #d1d7e1; background: #202835; }
     #joinedBtn:hover { background: #2a3544; }
@@ -351,7 +351,7 @@
     }
     @media (prefers-reduced-motion: reduce) { #joinedBtn .btn-ripple { animation: none; } }
     .popup-note { display: block; margin-top: 14px; color: #717d8d; font-size: 10px; }
-    .popup-close:focus-visible, .waBtn:focus-visible { outline: 2px solid #25d366; outline-offset: 2px; }
+    .popup-close:focus-visible, .tgBtn:focus-visible { outline: 2px solid #2aabee; outline-offset: 2px; }
 
     /* ===== HAMBURGER DRAWER ===== */
     .scrim {
@@ -428,7 +428,7 @@
 
     /* ===== RESPONSIVE LAYOUT ===== */
     @media (max-width: 600px) {
-      .wa-strip { margin: 10px 12px 0; padding: 10px; gap: 9px; }
+      .tg-strip { margin: 10px 12px 0; padding: 10px; gap: 9px; }
       .strip-icon { flex-basis: 34px; height: 34px; }
       .strip-text .t1 { font-size: 11px; }
       .strip-text .t2 { display: none; }
@@ -478,18 +478,18 @@
     }
     @media (orientation: landscape) and (max-height: 500px) {
       .streams-shell { padding-top: 17px; }
-      #waOverlay { align-items: flex-start; }
+      #tgOverlay { align-items: flex-start; }
       .popup-art { height: 100px; }
       .popup-icon-wrap { height: 67px; width: 67px; border-radius: 15px; }
       .popup-icon-wrap svg { height: 38px; width: 38px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .drawer, .scrim, .dr-item, .dr-foot, .dr-sub, .dclose b, .menu i { transition: none !important; }
-      #waOverlay.show, #waOverlay.show #waCard, .tab-content.active, .live-chip::before { animation: none !important; }
-      .channel-card, .waBtn { transition: none !important; }
+      #tgOverlay.show, #tgOverlay.show #tgCard, .tab-content.active, .live-chip::before { animation: none !important; }
+      .channel-card, .tgBtn { transition: none !important; }
     }
 
-    /* ===== SHAKA PLAYER: SAME MATCHDEKHO PREMIUM THEME ===== */
+    /* ===== SHAKA PLAYER: SAME CRICHYPE PREMIUM THEME ===== */
     #videoContainer {
       position: absolute; inset: 0; width: 100%; height: 100%;
       background: #000;
@@ -565,11 +565,11 @@
   </style>
 </head>
 <body>
-  <!-- MATCHDEKHO ORIGINAL HEADER -->
+  <!-- CRICHYPE ORIGINAL HEADER -->
   <header class="site-header">
     <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
-    <a class="brand" href="#" aria-label="MATCHDEKHO">
-      <img src="https://imgh.in/host/bfpz0q" alt="MATCHDEKHO">
+    <a class="brand" href="#" aria-label="CRICHYPE">
+      <img src="https://imgh.in/host/f2d7gl" alt="CRICHYPE">
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#">Home</a>
@@ -597,12 +597,12 @@
   </section>
 
 
-    <!-- DISMISSIBLE WHATSAPP UPDATE STRIP -->
-    <aside class="wa-strip" id="waStrip" aria-label="WhatsApp updates">
-      <span class="strip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/></svg></span>
-      <span class="strip-text"><span class="t1">Stay connected with MATCHDEKHO on WhatsApp</span><span class="t2">Optional match alerts, streaming links and channel updates</span></span>
+    <!-- DISMISSIBLE TELEGRAM UPDATE STRIP -->
+    <aside class="tg-strip" id="tgStrip" aria-label="Telegram updates">
+      <span class="strip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8L12 16.6l-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L7.1 13.1 2.3 11.6c-1-.3-1.1-1 .2-1.5l18-7c.9-.3 1.7.2 1.4 1.2z"/></svg></span>
+      <span class="strip-text"><span class="t1">Stay connected with CRICHYPE on Telegram</span><span class="t2">Optional match alerts, streaming links and channel updates</span></span>
       <button class="strip-cta" type="button" id="stripJoinBtn">Join</button>
-      <button class="strip-close" type="button" id="stripCloseBtn" aria-label="Dismiss WhatsApp banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button class="strip-close" type="button" id="stripCloseBtn" aria-label="Dismiss Telegram banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </aside>
 
     <!-- STREAMS & CHAT -->
@@ -625,37 +625,37 @@
     </div>
   </main>
 
-  <!-- MATCHDEKHO HAMBURGER DRAWER -->
+  <!-- CRICHYPE HAMBURGER DRAWER -->
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Main menu" inert>
-    <div class="dr-head"><a class="dr-logo" href="#" aria-label="MATCHDEKHO"><img src="https://imgh.in/host/bfpz0q" alt="MATCHDEKHO"></a><button class="dclose" type="button" aria-label="Close menu"><b></b><b></b></button></div>
+    <div class="dr-head"><a class="dr-logo" href="#" aria-label="CRICHYPE"><img src="https://imgh.in/host/f2d7gl" alt="CRICHYPE"></a><button class="dclose" type="button" aria-label="Close menu"><b></b><b></b></button></div>
     <label class="dr-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" placeholder="Search matches &amp; sports" autocomplete="off" enterkeyhint="search" aria-label="Search"></label>
     <div class="dr-scroll"><nav class="dr-nav" aria-label="Sections"></nav><div class="dr-results" hidden></div></div>
     <div class="dr-foot" style="--i:9"><a class="dr-login" href="#">Sign in / Sign up</a><p class="dr-legal"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Support</a></p></div>
   </aside>
 
-  <!-- PREMIUM WHATSAPP POPUP: APPEARS ON EVERY PAGE RELOAD -->
-  <div id="waOverlay" role="presentation">
-    <div id="waCard" role="dialog" aria-modal="true" aria-labelledby="waTitle" aria-describedby="waDescription" tabindex="-1">
+  <!-- PREMIUM TELEGRAM POPUP: APPEARS ON EVERY PAGE RELOAD -->
+  <div id="tgOverlay" role="presentation">
+    <div id="tgCard" role="dialog" aria-modal="true" aria-labelledby="tgTitle" aria-describedby="tgDescription" tabindex="-1">
       <div class="popup-head">
-        <span class="popup-brand"><i aria-hidden="true"></i>MATCHDEKHO UPDATES</span>
-        <button id="popupCloseBtn" class="popup-close" type="button" aria-label="Close WhatsApp popup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <span class="popup-brand"><i aria-hidden="true"></i>CRICHYPE UPDATES</span>
+        <button id="popupCloseBtn" class="popup-close" type="button" aria-label="Close Telegram popup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="popup-art" aria-hidden="true">
         <span class="popup-float first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5h12l-2-2V10a4 4 0 0 0-8 0v4.5zM10 19h4M4 8a8 8 0 0 1 3-4M20 8a8 8 0 0 0-3-4"/></svg></span>
-        <span class="popup-icon-wrap"><svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .08 5.37.08 11.96c0 2.11.55 4.17 1.59 5.99L0 24l6.24-1.63a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.19-1.24-6.19-3.49-8.41zM12.05 21.8a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.7.97.99-3.61-.24-.37a9.77 9.77 0 1 1 8.31 4.59zm5.38-7.34c-.29-.14-1.72-.85-1.98-.95-.27-.1-.46-.14-.66.14-.19.29-.76.95-.93 1.14-.17.19-.34.22-.63.08-.29-.14-1.21-.45-2.31-1.45-.85-.75-1.43-1.68-1.6-1.96-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.14-.66-1.59-.91-2.17-.24-.57-.49-.49-.66-.5h-.56c-.19 0-.49.07-.75.36s-.98.96-.98 2.34.99 2.71 1.13 2.9c.14.19 1.95 2.98 4.72 4.18.66.29 1.18.46 1.58.59.66.21 1.26.18 1.74.11.53-.08 1.72-.7 1.96-1.37.24-.67.24-1.24.17-1.37-.07-.13-.27-.21-.56-.35z"/></svg></span>
+        <span class="popup-icon-wrap"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8L12 16.6l-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L7.1 13.1 2.3 11.6c-1-.3-1.1-1 .2-1.5l18-7c.9-.3 1.7.2 1.4 1.2z"/></svg></span>
         <span class="popup-float second"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 15 8-8 3 3-8 8a2 2 0 0 1-3-3Z M7 18 5 20 M14 4l6 6"/></svg></span>
       </div>
       <div class="popup-content">
         <div class="popup-kicker">NEVER MISS AN UPDATE</div>
-        <h2 id="waTitle">Stay in the game.</h2>
-        <p id="waDescription">Join the MATCHDEKHO WhatsApp channel for match updates and stream announcements.</p>
+        <h2 id="tgTitle">Stay in the game.</h2>
+        <p id="tgDescription">Join the CRICHYPE Telegram channel for match updates and stream announcements.</p>
         <div class="popup-benefits"><span><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Match updates</span><span><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>Channel alerts</span></div>
-        <div class="waBtns">
-          <button class="waBtn" id="joinedBtn" type="button"><span class="btn-label">Already Joined / Continue</span></button>
-          <button class="waBtn" id="joinNow" type="button">Join WhatsApp Channel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+        <div class="tgBtns">
+          <button class="tgBtn" id="joinedBtn" type="button"><span class="btn-label">Already Joined / Continue</span></button>
+          <button class="tgBtn" id="joinNow" type="button">Join Telegram Channel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
         </div>
-        <small class="popup-note">Optional · Opens WhatsApp in a new tab</small>
+        <small class="popup-note">Optional · Opens Telegram in a new tab</small>
       </div>
     </div>
   </div>
@@ -663,7 +663,7 @@
   <script>
     (() => {
       'use strict';
-      const WHATSAPP_LINK = 'https://whatsapp.com/channel/0029Vb8kzUH2ZjCwcelbIl23';
+      const TG_LINK = 'https://t.me/+8sxhCqT-5WlhOTg1';
       const API = 'https://allrounderlive.live/api/cricket.json';
       const params = new URLSearchParams(location.search);
       const slug = params.get('slug');
@@ -945,7 +945,7 @@
             grid.innerHTML = '<div class="channels-empty">This match is not available.</div>';
             return;
           }
-          document.title = `${match.event?.name || match.title || 'Live Match'} | MatchDekho`;
+          document.title = `${match.event?.name || match.title || 'Live Match'} | CRICHYPE`;
           streams = getStreams(match);
           renderChannels();
           if (!streams.length) {
@@ -998,26 +998,26 @@
         });
       }));
 
-      // WhatsApp popup always opens 3 seconds after each full page load.
+      // Telegram popup always opens 3 seconds after each full page load.
       // No localStorage or sessionStorage gating is used.
-      const waOverlay = document.getElementById('waOverlay');
+      const tgOverlay = document.getElementById('tgOverlay');
       const popupCloseBtn = document.getElementById('popupCloseBtn');
       let popupPreviousFocus = null;
       function dismissPopup() {
-        if (!waOverlay.classList.contains('show')) return;
-        waOverlay.classList.remove('show');
+        if (!tgOverlay.classList.contains('show')) return;
+        tgOverlay.classList.remove('show');
         document.documentElement.classList.remove('popup-open');
         if (popupPreviousFocus?.focus) popupPreviousFocus.focus({ preventScroll: true });
       }
       function showPopup() {
         popupPreviousFocus = document.activeElement;
-        waOverlay.classList.add('show');
+        tgOverlay.classList.add('show');
         popupCloseBtn.focus({ preventScroll: true });
       }
       window.setTimeout(showPopup, 3000);
       popupCloseBtn.addEventListener('click', dismissPopup);
       document.getElementById('joinNow').addEventListener('click', () => {
-        window.open(WHATSAPP_LINK, '_blank', 'noopener,noreferrer');
+        window.open(TG_LINK, '_blank', 'noopener,noreferrer');
         dismissPopup();
       });
       const joinedBtn = document.getElementById('joinedBtn');
@@ -1042,22 +1042,22 @@
           joinedClosing = false;
         }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360);
       });
-      waOverlay.addEventListener('click', e => { if (e.target === waOverlay) dismissPopup(); });
+      tgOverlay.addEventListener('click', e => { if (e.target === tgOverlay) dismissPopup(); });
       document.addEventListener('keydown', e => {
-        if (!waOverlay.classList.contains('show')) return;
+        if (!tgOverlay.classList.contains('show')) return;
         if (e.key === 'Escape') dismissPopup();
         if (e.key === 'Tab') {
-          const items = [...waOverlay.querySelectorAll('button')];
+          const items = [...tgOverlay.querySelectorAll('button')];
           const first = items[0], last = items[items.length-1];
           if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
       });
       document.getElementById('stripJoinBtn').addEventListener('click', () => {
-        window.open(WHATSAPP_LINK, '_blank', 'noopener,noreferrer');
+        window.open(TG_LINK, '_blank', 'noopener,noreferrer');
       });
       document.getElementById('stripCloseBtn').addEventListener('click', () => {
-        document.getElementById('waStrip').hidden = true;
+        document.getElementById('tgStrip').hidden = true;
       });
 
       // HEADER + HAMBURGER DRAWER
@@ -1190,6 +1190,7 @@
   </script>
 
   <!-- Original ad tag retained from the supplied player page -->
-  <script>(function(s){s.dataset.zone='11514537',s.src='https://llvpn.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+
 </body>
 </html>
